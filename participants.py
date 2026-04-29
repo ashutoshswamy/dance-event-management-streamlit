@@ -14,6 +14,8 @@ def render_participants_page(collections):
     st.title("Participants")
     participants = collections["participants"]
 
+    st.metric("Total Participants", participants.count_documents({}))
+
     with st.form("participant_form"):
         st.subheader("Participant Form")
         name = st.text_input("Name")

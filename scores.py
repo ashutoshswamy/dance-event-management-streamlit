@@ -40,6 +40,10 @@ def render_scores_page(collections):
     scores = collections["scores"]
     results = collections["results"]
 
+    c1, c2 = st.columns(2)
+    c1.metric("Total Scores", scores.count_documents({}))
+    c2.metric("Computed Results Rows", results.count_documents({}))
+
     participants = [r["name"] for r in collections["participants"].find({}, {"name": 1}).sort("name", 1)]
     judges = [r["judge_name"] for r in collections["judges"].find({}, {"judge_name": 1}).sort("judge_name", 1)]
 

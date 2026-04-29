@@ -6,6 +6,8 @@ def render_teams_page(collections):
     st.title("Teams")
     teams = collections["teams"]
 
+    st.metric("Total Teams", teams.count_documents({}))
+
     with st.form("team_form"):
         st.subheader("Team Form")
         team_name = st.text_input("Team Name")

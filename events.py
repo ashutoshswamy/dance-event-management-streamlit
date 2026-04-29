@@ -6,6 +6,8 @@ def render_events_page(collections):
     st.title("Events")
     events = collections["events"]
 
+    st.metric("Total Events", events.count_documents({}))
+
     with st.form("event_form"):
         st.subheader("Event Form")
         event_name = st.text_input("Event Name")

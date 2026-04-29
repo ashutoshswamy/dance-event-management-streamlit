@@ -24,6 +24,8 @@ def render_judges_page(collections):
     st.title("Judges")
     judges = collections["judges"]
 
+    st.metric("Total Judges", judges.count_documents({}))
+
     with st.form("judge_form"):
         st.subheader("Judge Form")
         judge_name = st.text_input("Judge Name")

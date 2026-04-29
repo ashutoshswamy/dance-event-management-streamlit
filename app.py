@@ -33,6 +33,13 @@ def _load_sample_data(collections):
     st.success("Sample data loaded into MongoDB.")
 
 
+def _delete_all_data(collections):
+    # No reliable way to tag “sample” vs “real” docs, so this clears all collections.
+    for name, coll in collections.items():
+        coll.delete_many({})
+    st.success("All data deleted from MongoDB collections.")
+
+
 def _dashboard_cards(collections):
     participants_count = collections["participants"].count_documents({})
     teams_count = collections["teams"].count_documents({})
@@ -67,6 +74,14 @@ def render_dashboard_page(collections):
     st.subheader("Quick Actions")
     if st.button("Load Sample Dataset", type="primary"):
         _load_sample_data(collections)
+        st.rerun()
+
+    with st.expander("Delete Sample Dataset", expanded=False):
+        st.write("This clears all collections (participants, teams, events, judges, scores, results).")
+        confirm = st.checkbox("I understand this will delete all data.")
+        if st.button("Delete All Data", type="secondary", disabled=not confirm):
+            _delete_all_data(collections)
+            st.rerun()
 
 
 def main():
@@ -85,6 +100,16 @@ def main():
     collections = get_collections(db)
 
     st.sidebar.title("Navigation")
+    st.sidebar.subheader("Admin")
+    if st.sidebar.button("Load Sample Dataset"):
+        _load_sample_data(collections)
+        st.rerun()
+    confirm_del = st.sidebar.checkbox("Confirm delete all data")
+    if st.sidebar.button("Delete All Data", disabled=not confirm_del):
+        _delete_all_data(collections)
+        st.rerun()
+
+    st.sidebar.divider()
     page = st.sidebar.radio(
         "Go to",
         [
