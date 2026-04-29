@@ -1,0 +1,37 @@
+{
+  "participants": [
+    {"name": "Aarav", "age": 19, "city": "Mumbai", "team_name": "RhythmX", "category": "solo"},
+    {"name": "Diya", "age": 21, "city": "Delhi", "team_name": "GrooveNation", "category": "duo"},
+    {"name": "Kunal", "age": 23, "city": "Bengaluru", "team_name": "StepStorm", "category": "group"},
+    {"name": "Mira", "age": 20, "city": "Mumbai", "team_name": "GrooveNation", "category": "duo"},
+    {"name": "Rohan", "age": 22, "city": "Pune", "team_name": "StepStorm", "category": "group"}
+  ],
+  "teams": [
+    {"team_name": "RhythmX", "members_count": 1, "coach_name": "Nisha Kapoor", "category": "solo"},
+    {"team_name": "GrooveNation", "members_count": 2, "coach_name": "Arjun Mehta", "category": "duo"},
+    {"team_name": "StepStorm", "members_count": 8, "coach_name": "Ritika Sen", "category": "group"}
+  ],
+  "events": [
+    {"event_name": "Fusion Fiesta", "date": "2026-05-10", "venue": "City Hall", "category": "solo", "time_slot": "10:00-12:00"},
+    {"event_name": "Duet Dhamaka", "date": "2026-05-10", "venue": "Open Arena", "category": "duo", "time_slot": "13:00-15:00"},
+    {"event_name": "Group Gala", "date": "2026-05-11", "venue": "Grand Auditorium", "category": "group", "time_slot": "16:00-19:00"}
+  ],
+  "judges": [
+    {"judge_name": "Sonia Rao", "experience": 12, "assigned_category": "solo"},
+    {"judge_name": "Vikram Das", "experience": 10, "assigned_category": "duo"},
+    {"judge_name": "Ishita Nair", "experience": 15, "assigned_category": "group"}
+  ],
+  "scores": [
+    {"participant_name": "Aarav", "judge_name": "Sonia Rao", "round": "Round1", "category": "solo", "score": 8.8},
+    {"participant_name": "Aarav", "judge_name": "Sonia Rao", "round": "Final", "category": "solo", "score": 9.2},
+    {"participant_name": "Diya", "judge_name": "Vikram Das", "round": "Round1", "category": "duo", "score": 8.4},
+    {"participant_name": "Diya", "judge_name": "Vikram Das", "round": "Final", "category": "duo", "score": 8.9},
+    {"participant_name": "Mira", "judge_name": "Vikram Das", "round": "Round1", "category": "duo", "score": 8.6},
+    {"participant_name": "Mira", "judge_name": "Vikram Das", "round": "Final", "category": "duo", "score": 9.0},
+    {"participant_name": "Kunal", "judge_name": "Ishita Nair", "round": "Round1", "category": "group", "score": 9.1},
+    {"participant_name": "Kunal", "judge_name": "Ishita Nair", "round": "Final", "category": "group", "score": 9.3},
+    {"participant_name": "Rohan", "judge_name": "Ishita Nair", "round": "Round1", "category": "group", "score": 8.7},
+    {"participant_name": "Rohan", "judge_name": "Ishita Nair", "round": "Final", "category": "group", "score": 8.8}
+  ],
+  "results": []
+}
